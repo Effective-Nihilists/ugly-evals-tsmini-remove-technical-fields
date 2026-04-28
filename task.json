@@ -1,0 +1,20 @@
+{
+  "name": "tsmini-remove-technical-fields",
+  "kind": "bug-fix",
+  "turns": [
+    "Read TICKET.md, then read src/EntityUtils.ts and the failing tests in test/. Implement the stub function so every test passes. Do not modify test files. Run `npx vitest run` locally to verify."
+  ],
+  "budget": {
+    "maxTurns": 30,
+    "maxCostUsd": 1.5,
+    "timeoutMs": 720000
+  },
+  "successCriteria": "src/EntityUtils.ts implementation makes every test in test/EntityUtils.test.ts pass and tsc --noEmit succeeds, with no test files modified.",
+  "tags": [
+    "ts",
+    "vitest",
+    "tsmini",
+    "bug-fix",
+    "extracted-from-tutanota"
+  ]
+}
