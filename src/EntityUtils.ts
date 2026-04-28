@@ -58,7 +58,28 @@ export function assertIsEntity2<T extends SomeEntity>(
  * anymore after this. The removal applies recursively to any nested
  * objects (aggregates) the entity contains.
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const TECHNICAL_PREFIXES = ['_finalEncrypted', '_defaultEncrypted', '_errors'] as const;
+
+function removeTechnicalFieldsRecursive(value: unknown): void {
+  if (value === null || value === undefined) return;
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      removeTechnicalFieldsRecursive(item);
+    }
+    return;
+  }
+  if (typeof value === 'object') {
+    const obj = value as Record<string, unknown>;
+    for (const key of Object.keys(obj)) {
+      if ( TECHNICAL_PREFIXES.some((p) => key.startsWith(p))) {
+        delete obj[key];
+      } else {
+        removeTechnicalFieldsRecursive(obj[key]);
+      }
+    }
+  }
+}
+
 export function removeTechnicalFields<E extends ElementEntity>(entity: E): void {
-  // TODO: implement.
+  removeTechnicalFieldsRecursive(entity);
 }
